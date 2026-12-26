@@ -1,9 +1,20 @@
 <html>
+
 <head>
     <title>TTT</title>
+    <link rel="stylesheet" href="reset.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #667;
+        }
+    </style>
 </head>
+
 <body>
-    <canvas width="800" height="600" id="ctx"></canvas>
+    <canvas width="512" height="512" id="ctx"></canvas>
     <script type="text/javascript">
         const ctx = document.getElementById('ctx').getContext('2d');
         const CELL_SIZE = 32;
@@ -13,18 +24,23 @@
             const gridOffsetY = 0; //state.offsetY % CELL_SIZE;
             const gridWidth = ~~(ctx.canvas.width / CELL_SIZE);
             const gridHeight = ~~(ctx.canvas.height / CELL_SIZE);
-            for (let x = 0; x < gridWidth; x++) {
-                for (let y = 0; y < gridHeight; y++) {
-                    ctx.strokeStyle = '#abc';
-                    ctx.strokeRect(gridOffsetX + x * CELL_SIZE, gridOffsetY + y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
-                }
+            ctx.strokeStyle = '#abc';
+            for (let x = 0; x <= gridWidth; x++) {
+                ctx.moveTo(x * CELL_SIZE, 0);
+                ctx.lineTo(x * CELL_SIZE, ctx.canvas.height);
             }
+            for (let y = 0; y <= gridHeight; y++) {
+                ctx.moveTo(0, y * CELL_SIZE, 0);
+                ctx.lineTo(ctx.canvas.width, y * CELL_SIZE);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#6f9'
             state.cells.forEach(cell => {
                 const x = cell.x;
                 const y = cell.y;
                 ctx.font = '32px monospace';
                 const text = cell.value === 'X' ? 'x' : 'o';
-                ctx.fillText(text, gridOffsetX + x * CELL_SIZE + 6, gridOffsetY + y * CELL_SIZE - 6 + CELL_SIZE);
+                ctx.fillText(text, gridOffsetX + x * CELL_SIZE + 7, gridOffsetY + y * CELL_SIZE - 8 + CELL_SIZE);
             });
         };
         const getCellsHash = cells => {
@@ -46,10 +62,10 @@
                 let isRTWon = true, isRBWon = true;
                 let isLTWon = true, isLBWon = true;
                 for (let i = 0; i < 5; i++) {
-                    const r =  (cell.x + i) + '-' + (cell.y);
-                    const l =  (cell.x - i) + '-' + (cell.y);
-                    const t =  (cell.x)     + '-' + (cell.y + i);
-                    const b =  (cell.x)     + '-' + (cell.y - i);
+                    const r = (cell.x + i) + '-' + (cell.y);
+                    const l = (cell.x - i) + '-' + (cell.y);
+                    const t = (cell.x) + '-' + (cell.y + i);
+                    const b = (cell.x) + '-' + (cell.y - i);
                     const rb = (cell.x + i) + '-' + (cell.y + i);
                     const rt = (cell.x + i) + '-' + (cell.y - i);
                     const lb = (cell.x - i) + '-' + (cell.y + i);
@@ -80,12 +96,7 @@
                         isLTWon = false;
                     }
                 }
-                if (isRWon) {
-                    for (let i=0; i<5; i++) {
-
-                    }
-                }
-                return isRWon || isLWon || isTWon || isBWon || isRBWon  || isRTWon || isLBWon || isLTWon;
+                return isRWon || isLWon || isTWon || isBWon || isRBWon || isRTWon || isLBWon || isLTWon;
             }
             for (let i = 0; i < cells.length; i++) {
                 if (pipka(cells[i])) {
@@ -95,24 +106,104 @@
             return false;
         };
 
-        const ai = cells => {
-            const cellsHash = getCellsHash(cells);
-            const chanks = [];
-            cells.forEach(cell => {
-                const chunk = {
-                    r: [], l: [], t: [], b: [],
-                    rt: [], rb: [], lt: [], lb: []
-                };
-                for (let i = 0; i < 4; i++) {
-                    
+
+        const DIRECTIONS = [
+            [1, 0],   // right
+            [-1, 0],  // left
+            [0, 1],   // down
+            [0, -1],  // up
+            [1, 1],   // down-right
+            [1, -1],  // up-right
+            [-1, 1],  // down-left
+            [-1, -1], // up-left
+        ];
+
+
+
+        const countInDirection = (hash, x, y, dx, dy, player, maxSteps = 4) => {
+            let count = 0;
+            for (let step = 1; step <= maxSteps; step++) {
+                if (hash[`${x + dx * step}-${y + dy * step}`] === player) {
+                    count++;
+                } else {
+                    break;
                 }
-            });
-            cells.push({
-                x: ~~(Math.random()*10),
-                y: ~~(Math.random()*10),
-                value: state.currentPlayer
-            });
+            }
+            return count;
         };
+
+        const ai = (cells, currentPlayer = state.currentPlayer, winLength = 5) => {
+            if (!Array.isArray(cells)) return null;
+
+            const aiPlayer = currentPlayer || 'O';
+            const humanPlayer = aiPlayer === 'X' ? 'O' : 'X';
+            const hash = getCellsHash(cells);
+
+            // First move on an empty board
+            if (cells.length === 0) {
+                const move = { x: 0, y: 0, value: aiPlayer };
+                cells.push(move);
+                return move;
+            }
+
+            const candidates = new Map();
+
+            // Collect empty cells adjacent to existing pieces
+            for (const cell of cells) {
+                for (const [dx, dy] of DIRECTIONS) {
+                    const nx = cell.x + dx;
+                    const ny = cell.y + dy;
+                    const key = `${nx}-${ny}`;
+                    if (!(key in hash) && !candidates.has(key)) {
+                        candidates.set(key, { x: nx, y: ny });
+                    }
+                }
+            }
+
+            let bestMove = null;
+            let bestScore = -Infinity;
+
+            for (const { x, y } of candidates.values()) {
+                let score = 0;
+
+                // Evaluate both axes (pairs of opposite directions) for offense & defense
+                for (let i = 0; i < DIRECTIONS.length; i += 2) {
+                    const [dx1, dy1] = DIRECTIONS[i];
+                    const [dx2, dy2] = DIRECTIONS[i + 1];
+
+                    // AI line potential through (x, y)
+                    const aiLine =
+                        1 +
+                        countInDirection(hash, x, y, dx1, dy1, aiPlayer, winLength - 1) +
+                        countInDirection(hash, x, y, dx2, dy2, aiPlayer, winLength - 1);
+
+                    // Opponent line potential through (x, y)
+                    const oppLine =
+                        1 +
+                        countInDirection(hash, x, y, dx1, dy1, humanPlayer, winLength - 1) +
+                        countInDirection(hash, x, y, dx2, dy2, humanPlayer, winLength - 1);
+
+                    if (aiLine >= winLength) score += 100_000;
+                    else score += Math.pow(10, aiLine);
+
+                    if (oppLine >= winLength) score += 50_000; // Prioritize blocking immediate wins
+                    else score += Math.pow(10, oppLine) * 0.9;
+                }
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMove = { x, y, value: aiPlayer };
+                }
+            }
+
+            if (!bestMove) {
+                bestMove = { x: 0, y: 0, value: aiPlayer };
+            }
+
+            cells.push(bestMove);
+            return bestMove;
+        };
+
 
         let state = {
             currentPlayer: 'X',
@@ -123,7 +214,7 @@
         };
 
         //if(confirm('Play with AI?')) {
-            state.isAi = true;
+        state.isAi = true;
         //}
 
         render(state);
@@ -140,7 +231,7 @@
             if (!state.cells.some(cell => cell.x === x && cell.y === y)) {
                 state.cells.push({
                     value: state.currentPlayer,
-                    x: x, 
+                    x: x,
                     y: y
                 });
                 state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
@@ -151,11 +242,16 @@
                 const winner = check(state.cells);
                 if (winner) {
                     render(state);
-                    setTimeout(() => alert(winner + ' is won!'), 0);
+                    setTimeout(() => {
+                        alert(winner + ' is won!');
+                        state.cells = [];
+                        render(state);
+                    }, 0);
                 }
             }
             render(state);
         });
     </script>
 </body>
+
 </html>

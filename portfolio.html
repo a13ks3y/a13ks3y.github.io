@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oleksii Smirnov - Portfolio</title>
+    <title>Portfolio | Oleksii Smirnov</title>
+    <meta name="description" content="Professional portfolio of Oleksii Smirnov: aerospace ERP, government platforms, game development, and Chrome extensions.">
+    <meta name="author" content="Oleksii Smirnov">
+    <meta property="og:title" content="Portfolio | Oleksii Smirnov">
+    <meta property="og:description" content="Senior full-stack developer with experience across JavaScript, TypeScript, Angular, C#, .NET, Delphi, and MS SQL.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://a13ks3y.github.io/portfolio.html">
     <link rel="icon" sizes="192x192" href="gear.png">
     <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> -->
     <link href="https://fonts.googleapis.com/css2?family=Helvetica:wght@400;700&display=swap" rel="stylesheet">
@@ -37,7 +43,7 @@
         }
         .header-title {
             font-size: 3rem;
-            margin: 0;
+            margin: 1rem 0 0 0;
             color: #ffffff;
             font-weight: 700;
             letter-spacing: 0.03em;
@@ -45,6 +51,7 @@
         .sub-header {
             font-size: 1.5rem;
             margin-top: 0.5rem;
+            padding-left: 1.3rem;
             color: #d4d4d4;
             font-weight: 400;
         }
@@ -58,6 +65,7 @@
             font-size: 2.3rem;
             margin-bottom: 1.3rem;
             color: #0ee666;
+            padding-left: 1.3rem;
             padding-bottom: 0.6rem;
             letter-spacing: 0.02em;
             font-weight: 700;
@@ -180,6 +188,20 @@
     .header-title, .sub-header {
         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     }
+    .header-nav {
+        position: absolute;
+        top: 1rem;
+        left: clamp(1rem, 4vw, 3rem);
+        z-index: 1;
+    }
+    .header-nav a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .header-nav a:hover {
+        color: #0ee666;
+    }
 
     /* Footer styling enhancement */
     footer {
@@ -259,6 +281,9 @@
 </head>
 <body>
     <header>
+        <nav class="header-nav" aria-label="Primary navigation">
+            <a href="./">&larr; Home</a>
+        </nav>
         <h1 class="header-title">Oleksii Smirnov</h1>
         <p class="sub-header">Senior Full-Stack Developer Seeking Remote Full-Time Opportunities</p>
     </header>
@@ -300,16 +325,6 @@
                     <span class="separator"> | </span>
                     <a class="cv-link" href="https://www.youtube.com/watch?v=wqIIiEn-J_g" target="_blank">Trailer</a>
                 </div>
-                <div class="hidden project-card">
-                    <img style="display: none;" src="https://via.placeholder.com/400x200" alt="Various Projects" class="project-image">
-                    <h3 class="project-title">SoftServe - Various Projects</h3>
-                    <p class="project-description">
-                        Worked on multiple projects across healthcare and e-commerce sectors, focusing on usability and performance improvements. Actively participated in code reviews and collaborated with team members to refactor and optimize the codebase.
-                        <br><br>
-                        <em>Tech Stack: JavaScript, TypeScript, Angular 5/1.5, WebStorm, Git.</em>
-                    </p>
-                    <a class="cv-link" href="https://www.softserveinc.com/en-us" target="_blank">Soft Serve</a>
-                </div>
                 <div class="project-card">
                     <img src="assets/atab-screenshot.png" alt="aTab Extension" class="project-image">
                     <h3 class="project-title">ATab - Chrome Extension</h3>
@@ -329,8 +344,8 @@
         <section>
             <h2 class="section-title">Curriculum Vitae</h2>
             <div class="cv-links">
-                <a class="cv-link" href="https://a13ks3y.github.io/CV_Front-End_Oleksii_Smirnov.pdf" target="_blank">Front-End CV</a>
-                <a class="cv-link" href="https://a13ks3y.github.io/CV_FullStack_Oleksii_Smirnov.pdf" target="_blank">Full-Stack CV</a>
+                <a class="cv-link" href="CV_Front-End_Oleksii_Smirnov.pdf" target="_blank" rel="noopener">Front-End CV</a>
+                <a class="cv-link" href="CV_FullStack_Oleksii_Smirnov.pdf" target="_blank" rel="noopener">Full-Stack CV</a>
             </div>
         </section>
 
@@ -342,14 +357,12 @@
                 Just for fun 😉
             </p>
             <div class="pet-projects">
-                <a href="https://a13ks3y.github.io/netwalk/" target="_blank" class="pet-project-link">NetWalk</a>
-                <a href="https://a13ks3y.github.io/tetris/" target="_blank" class="pet-project-link">Tetris</a>
-                <a href="https://a13ks3y.github.io/revertris/" target="_blank" class="pet-project-link">REVERTris</a>
-                <a href="https://a13ks3y.github.io/story-qubes.html" target="_blank" class="pet-project-link">Story Qubes</a>
-                <a href="https://a13ks3y.github.io/battleship/" target="_blank" class="pet-project-link">Battleship</a>
-                <!-- <a href="https://a13ks3y.github.io/mtg/" target="_blank" class="pet-project-link">Match 3</a> -->
-                <!-- <a href="https://a13ks3y.github.io/flood-it/" target="_blank" class="pet-project-link">Flood-it</a> -->
-                <a href="https://a13ks3y.github.io/wire-world/" target="_blank" class="pet-project-link">Wire-World</a>
+                <a href="etc/m3e.html" class="pet-project-link">Match 3</a> 
+                <a href="revertris.html" class="pet-project-link"><i>Rever</i>tris</a>
+                <a href="https://a13ks3y.github.io/netwalk/" class="pet-project-link">Netwalk</a>
+                <a href="reversnake.html" class="pet-project-link">Reverse Snake</a>
+                <a href="https://a13ks3y.github.io/battleship/" class="pet-project-link">Battleship</a>
+                <a href="story-qubes.html" class="pet-project-link">Story Qubes</a>
             </div>
         </section>
     </div>

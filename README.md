@@ -1,24 +1,29 @@
-# [Home Sweet Home](https://a13ks3y.github.io/)
+# Oleksii Smirnov
 
-[For HR's](https://a13ks3y.github.io/a13ks3y.github.io/cv.pdf)
+Personal portfolio and experimental web-project repository.
 
-[Synthesizer](https://a13ks3y.github.io/keys/)
+## Main pages
 
-[NetWalk](https://a13ks3y.github.io/netwalk/)
+- [Home](https://a13ks3y.github.io/)
+- [Portfolio](https://a13ks3y.github.io/portfolio.html)
+- [Full-Stack CV](https://a13ks3y.github.io/CV_FullStack_Oleksii_Smirnov.pdf)
+- [Front-End CV](https://a13ks3y.github.io/CV_Front-End_Oleksii_Smirnov.pdf)
 
-[Tetris](https://a13ks3y.github.io/tetris/)
+## Local projects
 
-[Annoy](https://a13ks3y.github.io/annoy.html) (The game you can not win by definition)
+- [Match 3](https://a13ks3y.github.io/etc/m3e.html)
+- [REVERTris](https://a13ks3y.github.io/revertris.html)
+- [Story Qubes](https://a13ks3y.github.io/story-qubes.html)
+- [Reverse Snake](https://a13ks3y.github.io/pooping-snake.html)
+- [Just for fun](https://a13ks3y.github.io/banana.html)
 
-[Story Qubes](https://a13ks3y.github.io/story-qubes.html)
+## Development
 
-[Pooping Snake](https://a13ks3y.github.io/pooping-snake.html)
+This is a static GitHub Pages site. Run it locally with:
 
-[Match 3](https://a13ks3y.github.io/mtg/)
+```sh
+npm start
+```
 
-[Flood-it](https://a13ks3y.github.io/flood-it/)
-
-[Wire-World](https://a13ks3y.github.io/wire-world/)
-
-[Just For Fun](https://a13ks3y.github.io/banana.html)
+The repository also contains standalone HTML experiments and archived drafts under `etc/`.
 

@@ -2,145 +2,294 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Oleksii Smirnov</title>
+    <title>Oleksii Smirnov | Senior Full-Stack Developer</title>
+    <meta name="description" content="Portfolio of Oleksii Smirnov, a senior full-stack developer specializing in JavaScript, TypeScript, Angular, C#, .NET, Delphi, and SQL.">
+    <meta name="author" content="Oleksii Smirnov">
+    <meta property="og:title" content="Oleksii Smirnov | Senior Full-Stack Developer">
+    <meta property="og:description" content="Full-stack experience across aerospace ERP, government platforms, games, and modern web applications.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://a13ks3y.github.io/">
+    <meta name="theme-color" content="#111827">
     <link rel="stylesheet" href="reset.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
-    <link href='https://fonts.googleapis.com/css?family=PT+Sans:400,700italic,700,400italic|EB+Garamond' rel='stylesheet' type='text/css'>
-    <link rel="stylesheet" href="main.css">
     <link rel="icon" sizes="192x192" href="gear.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#D8D8D8">
-</head>
-<body class="glory-hole">
-    <a href="https://github.com/a13ks3y?tab=repositories" target="_blank">
-        <img
-            style="position: absolute; top: 0; right: 0; border: 0; z-index: 100500;"
-            src="https://github.blog/wp-content/uploads/2008/12/forkme_right_red_aa0000.png"
-            alt="Fork me on GitHub"
-        />
-    </a>
-    <main class="main fadein">
-        <header class="header">
-            <div class="header__text">
-                <h1 class="touch-area--qr">Oleksii Smirnov</h1>
-                <h3 class="header__subtext"><a href="https://a13ks3y.github.io/CV_Front-End_Oleksii_Smirnov.pdf" target="_blank">1989-????</a></h3>
-            </div>
-            <div class="header__qr">
-                <div class="touch-area touch-area--qr touch-area__qr"></div>
-            </div>
-        </header>
-        <footer class="footer no-select">
-            <a class="footer__link" href="https://a13ks3y.github.io/calendar" title="Calendar" target="_blank"><i class="fa fa-calendar" aria-hidden="true"></i></a>
-<!--             <a class="footer__link" href="https://a13ks3y.github.io/cockhero/" title="" target="_blank"><i class="fa fa-transgender-alt" aria-hidden="true"></i></a> -->
-            <a class="footer__link" href="https://music.youtube.com/browse/UC9qkUDGsxyUoo2SVnPzWU_Q" title="" target="_blank"><i class="fa fa-youtube-play" aria-hidden="true"></i></a>
-<!--             <a class="footer__link" href="https://a13ks3y.github.io/earth/" title="" target="_blank"><i class="fa fa-globe" aria-hidden="true"></i></a> -->
-            <a class="footer__link" href="https://github.com/a13ks3y" target="_blank"><i class="fa fa-github-square" aria-hidden="true"></i></a>
-<!--             <a class="footer__link" href="https://a13ks3y.github.io/jarvis/" title="" target="_blank"><i class="fa fa-assistive-listening-systems" aria-hidden="true"></i></a> -->
-            <a class="footer__link" href="tg://resolve?domain=a13ks3y" title="@a13ks3y" ><i class="fa fa-paper-plane" aria-hidden="true"></i></a>
-            <a class="footer__link" href="https://www.facebook.com/a13ks3y" target="_blank"><i class="fa fa-facebook-square" aria-hidden="true" title="Facebook"></i></a>
-            <a class="footer__link" href="https://www.instagram.com/a13ks3y.ass9" target="_blank"><i class="fa fa-instagram-square" title="Instagram" aria-hidden="true"></i></a>
-            <a class="footer__link" href="#" id="gameListBtn" title="Games List"><i class="fa fa-steam-square" aria-hidden="true"></i></a>
-            <a class="footer__link" href="https://a13ks3y.github.io/keys/" target="_blank"><i class="fa fa-music" aria-hidden="true"></i></a>
-        </footer>
-    </main>
-    <div class="touch-area touch-area--full-screen"></div>
-    <div class="games-list closed" id="games-list">
-        <h3>Games List</h3>
-        <ul>
-            <li>
-                <a href="https://a13ks3y.github.io/netwalk/">NetWalk</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/tetris/">Tetris</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/revertris/">REVERTris</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/quest.html">Quest (Ru)</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/annoy.html">Annoy</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/story-qubes.html">Story Qubes</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/pooping-snake.html">Pooping Snake</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/mtg/">Match 3</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/flood-it/">Flood-it</a>
-            </li>
-            <li>
-                <a href="https://a13ks3y.github.io/wire-world/">Wire-World</a>
-            </li>
-        </ul>
-        <button id="closeGameListBtn">
-            <i class="fa fa-close"></i>
-        </button>
-    </div>
-    <script type="text/javascript">
-        (function init(){
-            var showGamesListBtn = document.getElementById('gameListBtn');
-            var gamesList = document.getElementById('games-list');
-            showGamesListBtn.addEventListener('click', () => {
-                if (gamesList.classList.contains('closed')) {
-                    gamesList.classList.remove('closed');
-                } else {
-                    gamesList.classList.add('closed');
-                }
-            });
-            var closeGameListBtn = document.getElementById('closeGameListBtn');
-            closeGameListBtn.addEventListener('click', () => {
-                if (!gamesList.classList.contains('closed')){
-                    gamesList.classList.add('closed');
-                }
-            });
-            var header = document.querySelector('.header__text');
-            var qr = document.querySelector('.header__qr');
-            Array.prototype.forEach.call(document.querySelectorAll('.touch-area--qr'), function(item){
-                item.addEventListener('click', function(e) {
-                    var first = [header, qr][toggle ? 1 : 0];
-                    var second = [header, qr][toggle ? 0 : 1];
-                    first.classList.add('fadeout');
-                    setTimeout(function(){
-                        first.classList.remove('fadeout');
-                        second.classList.add('fadein');
-                        first.style.display = 'none';
-                        second.style.display = 'block';
-                        toggle = !toggle;
-                    }, 1500);
-                    e.preventDefault();
-                    return false;
-                });
-            });
-
-            var toggle = false;
-
-            /* Enter full screen */
-            function launchIntoFullscreen(element) {
-                if(element.requestFullscreen) {
-                    element.requestFullscreen();
-                } else if(element.mozRequestFullScreen) {
-                    element.mozRequestFullScreen();
-                } else if(element.webkitRequestFullscreen) {
-                    element.webkitRequestFullscreen();
-                } else if(element.msRequestFullscreen) {
-                    element.msRequestFullscreen();
-                }
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #090d15;
+            --surface: rgba(17, 24, 39, 0.82);
+            --surface-border: rgba(148, 163, 184, 0.16);
+            --text: #f8fafc;
+            --muted: #aeb8c7;
+            --accent: #65d6a6;
+            --accent-strong: #39c58b;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            min-height: 100%;
+        }
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 15%, rgba(57, 197, 139, 0.12), transparent 30rem),
+                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.10), transparent 28rem),
+                var(--background);
+        }
+        a {
+            color: inherit;
+        }
+        .page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+        .nav {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 0;
+        }
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+        }
+        .nav-links,
+        .actions,
+        .expertise,
+        .social-links {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links,
+        .expertise {
+            gap: 10px;
+        }
+        .nav-links a,
+        .social-links a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+        .nav-links a {
+            padding: 8px 10px;
+        }
+        .nav-links a:hover,
+        .social-links a:hover {
+            color: var(--text);
+        }
+        .hero {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: clamp(40px, 8vw, 96px);
+            align-items: center;
+            padding: 64px 0;
+        }
+        .eyebrow {
+            margin-bottom: 18px;
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        h1 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(3.2rem, 8vw, 6.8rem);
+            line-height: 0.92;
+            letter-spacing: -0.065em;
+        }
+        .role {
+            max-width: 690px;
+            margin: 28px 0 14px;
+            color: var(--muted);
+            font-size: clamp(1.15rem, 2vw, 1.55rem);
+            line-height: 1.55;
+        }
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 30px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        .availability::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 18px rgba(101, 214, 166, 0.8);
+        }
+        .actions {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 18px;
+            border: 1px solid var(--surface-border);
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 750;
+            transition: 180ms ease;
+        }
+        .button-primary {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #08140f;
+        }
+        .button-secondary:hover,
+        .button-primary:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        .button-primary:hover {
+            background: var(--accent-strong);
+        }
+        .profile-card {
+            border: 1px solid var(--surface-border);
+            border-radius: 18px;
+            background: var(--surface);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+        }
+        .profile-card-header {
+            padding: 18px;
+            border-bottom: 1px solid var(--surface-border);
+        }
+        .profile-card-header span {
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .profile-card-header strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 1.3rem;
+        }
+        .expertise {
+            flex-wrap: wrap;
+            padding: 18px;
+        }
+        .expertise span {
+            padding: 8px 10px;
+            border: 1px solid var(--surface-border);
+            border-radius: 999px;
+            color: #d4dbe6;
+            background: rgba(255, 255, 255, 0.025);
+            font-size: 0.82rem;
+        }
+        .footer {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 22px 0;
+            border-top: 1px solid var(--surface-border);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .social-links {
+            gap: 18px;
+        }
+        @media (max-width: 800px) {
+            .nav,
+            .hero,
+            .footer {
+                width: min(100% - 32px, 1120px);
             }
+            .nav-links a:first-child {
+                display: none;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding: 42px 0 56px;
+            }
+            h1 {
+                font-size: clamp(3.3rem, 18vw, 5.2rem);
+            }
+            .profile-card {
+                max-width: 420px;
+            }
+            .footer {
+                flex-direction: column;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="./">Oleksii Smirnov</a>
+            <div class="nav-links">
+                <a href="portfolio.html">Portfolio</a>
+                <a href="CV_FullStack_Oleksii_Smirnov.pdf" target="_blank" rel="noopener">CV</a>
+            </div>
+        </nav>
 
-            document.querySelector('.touch-area--full-screen').addEventListener('click', function(){
-                // Launch fullscreen for browsers that support it!
-                launchIntoFullscreen(document.documentElement);
-            });
-            /* End Enter full screen */
-        }());
+        <main class="hero">
+            <section>
+                <p class="eyebrow">Senior Full-Stack Developer</p>
+                <h1>Oleksii Smirnov</h1>
+                <p class="role">I build reliable, maintainable products across web, desktop, aerospace ERP, and game interfaces.</p>
+                <p class="availability">Open to remote full-time opportunities</p>
+                <div class="actions">
+                    <a class="button button-primary" href="portfolio.html">View portfolio</a>
+                    <a class="button button-secondary" href="CV_FullStack_Oleksii_Smirnov.pdf" target="_blank" rel="noopener">Download CV</a>
+                </div>
+            </section>
 
+            <aside class="profile-card" aria-label="Technical expertise">
+                <div class="profile-card-header">
+                    <span>Core expertise</span>
+                    <strong>Product engineering</strong>
+                </div>
+                <div class="expertise">
+                    <span>JavaScript</span>
+                    <span>TypeScript</span>
+                    <span>Angular</span>
+                    <span>C#</span>
+                    <span>.NET</span>
+                    <span>Delphi</span>
+                    <span>MS SQL</span>
+                    <span>Git</span>
+                </div>
+            </aside>
+        </main>
 
-    </script>
+        <footer class="footer">
+            <span>Kyiv, Ukraine</span>
+            <div class="social-links">
+                <a href="mailto:0667074714.smirnov@gmail.com">Email</a>
+                <a href="https://github.com/a13ks3y" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/a13ks3y" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="tg://resolve?domain=a13ks3y">Telegram</a>
+            </div>
+        </footer>
+    </div>
 </body>
 </html>
